@@ -1,0 +1,25 @@
+Session Body
+
+{
+  "shopId": "gid://shopify/Shop/123456",
+  "shopDomain": "demo.myshopify.com",
+  "shopName": "Demo Store",
+  "accessToken": "shpat_xxxxxxxxxxxxxxxxx",
+  "scopes": [
+    "read_products",
+    "write_products"
+  ]
+}
+
+
+Announcement body
+{
+    "shopName":"Demo Store",
+    "announcementText":"🔥 50% OFF Today",
+
+    "backgroundColor":"#FF0000FF",
+
+    "textColor":"#FFFFFFFF",
+
+    "enabled":true
+}
