@@ -6,7 +6,7 @@ import morgan from "morgan";
 
 import sessionRoutes from "./routes/session.routes.js";
 import announcementRoutes from "./routes/announcement.routes.js";
-
+import publicRoutes from "./routes/public.routes.js";
 
 
 const app = express();
@@ -26,6 +26,9 @@ app.use("/api/session", sessionRoutes);
 // announcement bar route
 app.use("/api/announcement", announcementRoutes);
 
+
+// public routes
+app.use("/api/public", publicRoutes);
 
 app.get("/test", (req, res) => {
     res.json({
