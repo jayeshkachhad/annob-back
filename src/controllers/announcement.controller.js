@@ -12,6 +12,8 @@ export const saveAnnouncement = async (req, res) => {
             enabled
         } = req.body;
 
+        console.log("save announcement data body ... ", req.body);
+
         if (
             !announcementText ||
             !backgroundColor ||
@@ -24,7 +26,6 @@ export const saveAnnouncement = async (req, res) => {
             });
         }
 
-        console.log("save announcement data body ... ", req.body);
 
         const announcement = await Announcement.findOneAndUpdate(
             {
