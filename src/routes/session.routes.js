@@ -1,5 +1,5 @@
 import express from "express";
-import { registerSession } from "../controllers/session.controller.js";
+import { registerSession, removeData } from "../controllers/session.controller.js";
 
 import internalMiddleware from "../middlewares/internal.middleware.js";
 
@@ -13,6 +13,11 @@ router.post(
     internalMiddleware,
     registerSession
 );
+
+
+router.post("/uninstall", internalMiddleware, removeData);
+
+
 
 export default router;
 

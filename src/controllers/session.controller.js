@@ -1,4 +1,5 @@
 import Session from "../models/Session.js";
+import Announcement from "../models/Announcement.js"
 import { generateToken } from "../services/jwt.service.js";
 
 export const registerSession = async (req, res) => {
@@ -54,3 +55,31 @@ export const registerSession = async (req, res) => {
     });
   }
 };
+
+
+export const removeData = async (req, res) => {
+
+  const { shop } = req.body;
+    
+    console.log("uninstall triggered with data ::::::::: ", req.body);
+    
+    const session = await Session.findOne({
+        shopDomain: shop,
+    });
+
+    if (session) {
+        await Announcement.deleteMany({
+            shopId: session.shopId,
+        });
+
+        await Session.deleteOne({
+            _id: session._id,
+        });
+    }
+
+    res.json({
+        success: true
+    });
+
+
+}
