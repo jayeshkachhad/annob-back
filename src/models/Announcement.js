@@ -9,17 +9,6 @@ const announcementSchema = new mongoose.Schema(
       index: true,
     },
 
-    shopDomain: {
-      type: String,
-      required: true,
-      index: true,
-    },
-
-    shopName: {
-      type: String,
-      required: true,
-    },
-
     announcementText: {
       type: String,
       default: "",

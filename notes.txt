@@ -14,12 +14,8 @@ Session Body
 
 Announcement body
 {
-    "shopName":"Demo Store",
-    "announcementText":"🔥 50% OFF Today",
-
-    "backgroundColor":"#FF0000FF",
-
-    "textColor":"#FFFFFFFF",
-
-    "enabled":true
+  "announcementText": "🔥 Flat 50% OFF Today",
+  "backgroundColor": "#FF0000FF",
+  "textColor": "#FFFFFFFF",
+  "enabled": true
 }

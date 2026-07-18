@@ -1,107 +1,114 @@
-
-
 import Announcement from "../models/Announcement.js";
 
 export const saveAnnouncement = async (req, res) => {
-  try {
+    try {
 
-    const { shopId, shopDomain } = req.user;
+        const { shopId } = req.user;
 
-    const {
-      shopName,
-      announcementText,
-      backgroundColor,
-      textColor,
-      enabled
-    } = req.body;
+        const {
+            announcementText,
+            backgroundColor,
+            textColor,
+            enabled
+        } = req.body;
 
-    console.log("Body Data for Bar...", req.body)
+        if (
+            !announcementText ||
+            !backgroundColor ||
+            !textColor ||
+            enabled === undefined
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Required fields are missing."
+            });
+        }
 
-    const announcement = await Announcement.findOneAndUpdate(
-      { shopId },
-      {
-        shopDomain,
-        shopName,
-        announcementText,
-        backgroundColor,
-        textColor,
-        enabled
-      },
-      {
-        new: true,
-        upsert: true
-      }
-    );
+        console.log("save announcement data body ... ", req.body);
 
-    res.json({
-      success: true,
-      data: announcement
-    });
+        const announcement = await Announcement.findOneAndUpdate(
+            {
+                shopId
+            },
+            {
+                announcementText,
+                backgroundColor,
+                textColor,
+                enabled
+            },
+            {
+                new: true,
+                upsert: true
+            }
+        );
 
-  } catch (err) {
+        return res.json({
+            success: true,
+            data: announcement
+        });
 
-    console.error(err);
+    } catch (err) {
 
-    res.status(500).json({
-      success: false,
-      message: "Server Error"
-    });
+        console.error(err);
 
-  }
+        return res.status(500).json({
+            success: false,
+            error: err
+        });
+
+    }
 };
 
 
 export const getAnnouncement = async (req, res) => {
 
-  try {
+    try {
 
-    const { shopId } = req.user;
+        const { shopId } = req.user;
 
-    console.log("Gettiing Bar for...", shopId)
+        console.log("getting announcement for ...", shopId);
 
-    const announcement = await Announcement.findOne({
-      shopId
-    });
+        const announcement = await Announcement.findOne({
+            shopId
+        });
 
-    res.json({
-      success: true,
-      data: announcement
-    });
+        return res.json({
+            success: true,
+            data: announcement
+        });
 
-  } catch (err) {
+    } catch (err) {
 
-    res.status(500).json({
-      success: false,
-      message: "Server Error"
-    });
+        return res.status(500).json({
+            success: false
+        });
 
-  }
+    }
 
 };
 
-
 export const deleteAnnouncement = async (req, res) => {
 
-  try {
+    try {
 
-    const { shopId } = req.user;
+        const { shopId } = req.user;
 
-    console.log("Deliting Bar For Shop ...", shopId);
+        console.log("Deliting announcement for ...", shopId);
 
-    await Announcement.deleteOne({
-      shopId
-    });
+        await Announcement.deleteOne({
+            shopId
+        });
 
-    res.json({
-      success: true
-    });
+        return res.json({
+            success: true
+        });
 
-  } catch (err) {
+    } catch (err) {
 
-    res.status(500).json({
-      success: false
-    });
+        return res.status(500).json({
+            success: false
+        });
 
-  }
+    }
 
 };

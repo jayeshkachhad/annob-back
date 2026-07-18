@@ -7,6 +7,8 @@ import morgan from "morgan";
 import sessionRoutes from "./routes/session.routes.js";
 import announcementRoutes from "./routes/announcement.routes.js";
 
+
+
 const app = express();
 
 app.use(helmet());
@@ -43,3 +45,5 @@ app.get("/", (req, res) => {
 
 
 export default app;
+
+// jk
